@@ -16,7 +16,7 @@ jobs:
           distribution: temurin
           java-version: 17
       # Cambia a 32 bits
-      - run: sed -i "s/abiFilters .*/abiFilters 'armeabi-v7a'/" app/build.gradle
+      - run: sed -i "s/abiFilters [^}]*}/abiFilters 'armeabi-v7a' }/" app/build.gradle
       - run: bash gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
