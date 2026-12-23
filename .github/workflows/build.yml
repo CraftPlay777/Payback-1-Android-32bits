@@ -1,0 +1,24 @@
+name: APK 32 bits
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: payback_host/android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      # Cambia a 32 bits
+      - run: sed -i "s/abiFilters .*/abiFilters 'armeabi-v7a'/" app/build.gradle
+      - run: bash gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: payback-32bits
+          path: payback_host/android/app/build/outputs/apk/debug/app-debug.apk
